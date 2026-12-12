@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827"><title>Grand Line Idle — Fan Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div><p class="eyebrow">A GRAND LINE FAN GAME</p><h1>☠ Grand Line Idle</h1></div>
+  <div class="wallet"><span>฿</span><strong id="money">0</strong><small>Berries</small></div>
+</header>
+<main>
+  <section class="stats-grid">
+    <article class="stat"><span>💰 Income / sec</span><strong id="income">0</strong></article>
+    <article class="stat"><span>🎲 Luck</span><strong id="luck">1.00×</strong></article>
+    <article class="stat"><span>👥 Earning crew</span><strong id="crewCount">0 / 3</strong></article>
+    <article class="stat"><span>📦 Characters owned</span><strong id="ownedCount">0</strong></article>
+  </section>
+  <section class="panel roll-panel">
+    <div class="section-heading"><div><p class="eyebrow">SET SAIL</p><h2>Recruit a character</h2></div><span class="pill">Unlimited storage</span></div>
+    <p class="muted">Roll for a new crewmate. Every character you recruit stays in your collection forever, including after rebirth. The full catalogue loads from a public fan-maintained database when you are online.</p>
+    <button id="rollButton" class="primary-button">🎲 Roll character <span id="rollCost">100 ฿</span></button>
+    <p id="rollMessage" class="message" aria-live="polite">Your next adventure starts here.</p>
+    <div class="odds"><span>Rarities: Common · Rare · Epic · Legendary · Secret · Mythical</span><span>Luck improves higher-tier odds.</span></div>
+  </section>
+  <section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Character storage</h2></div><span class="pill">Unlimited capacity</span></div>
+    <p class="muted">Only characters assigned to your earning crew generate Berries. Pick and change your crew whenever you like.</p>
+    <div class="toolbar"><input id="searchInput" type="search" placeholder="Search characters…" aria-label="Search characters">
+      <select id="filterSelect" aria-label="Filter by rarity"><option value="all">All rarities</option><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option><option>Secret</option><option>Mythical</option></select>
+      <select id="sortSelect" aria-label="Sort characters"><option value="newest">Newest first</option><option value="income">Highest income</option><option value="name">Name A–Z</option></select></div>
+    <div id="collection" class="character-grid"></div><p id="emptyMessage" class="empty hidden">No characters match your search.</p>
+  </section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">DISCOVERY LOG</p><h2>Character index</h2></div><span class="pill" id="discoveryCount">0 / 0 discovered</span></div>
+    <p class="muted">The index includes named characters from the TV anime (including anime-only arcs) and theatrical One Piece movies. Unknown names stay hidden until recruited.</p><p id="catalogueStatus" class="message" aria-live="polite">Loading character catalogue…</p><p id="catalogueCount" class="muted compact">20 starter characters available</p><div id="indexGrid" class="index-grid"></div>
+  </section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">TRAIN YOUR CREW</p><h2>Upgrades</h2></div></div>
+    <div class="upgrade-grid">
+      <article class="upgrade-card"><div class="upgrade-icon">🍀</div><div class="upgrade-copy"><h3>Better luck</h3><p>Improves your chance of recruiting rarer characters.</p><small id="luckLevel">Level 0</small></div><button id="luckUpgrade" class="upgrade-button">Upgrade</button></article>
+      <article class="upgrade-card"><div class="upgrade-icon">⚓</div><div class="upgrade-copy"><h3>More crew slots</h3><p>Allow one more character to earn money at a time.</p><small id="slotLevel">Level 0</small></div><button id="slotUpgrade" class="upgrade-button">Upgrade</button></article>
+      <article class="upgrade-card"><div class="upgrade-icon">💼</div><div class="upgrade-copy"><h3>Business skills</h3><p>Increase the money earned by every active character.</p><small id="businessLevel">Level 0</small></div><button id="businessUpgrade" class="upgrade-button">Upgrade</button></article>
+    </div>
+  </section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">DAILY ADVENTURES</p><h2>Quests & daily reward</h2></div><span class="pill" id="questDate">Today's tasks</span></div>
+    <div class="daily-row"><div><h3>🎁 Daily treasure</h3><p class="muted compact">Claim a Berry bonus once per day. Your streak increases the reward.</p><small id="streakText">Streak: 0 days</small></div><button id="dailyClaim" class="upgrade-button">Claim reward</button></div>
+    <div id="questList" class="quest-list"></div>
+  </section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">TEST YOUR CREW</p><h2>Boss battles & raids</h2></div><span class="pill">Crew power challenge</span></div>
+    <p class="muted">Send your selected earning crew into battle. A stronger crew has a better chance of defeating powerful bosses.</p>
+    <div id="bossGrid" class="boss-grid"></div><p id="battleMessage" class="message" aria-live="polite">Choose a boss to challenge.</p>
+  </section>
+  <section class="panel rebirth-panel"><div class="section-heading"><div><p class="eyebrow">LEGENDARY RESET</p><h2>Rebirth</h2></div><span class="pill">Permanent bonus</span></div>
+    <p class="muted">Start a new voyage with a permanent income boost. Your characters and discoveries stay with you, but Berries and normal upgrades reset.</p>
+    <div class="rebirth-row"><div><strong id="rebirthBonus">Current bonus: 1.00×</strong><small id="rebirthRequirement">Requirement: 1,000,000 ฿</small></div><button id="rebirthButton" class="upgrade-button">Rebirth</button></div>
+  </section>
+  <footer>Fan-made, non-commercial browser game. Not affiliated with or endorsed by the creators or rights holders of One Piece. Original CSS character portraits are stylised fan-game representations, not official artwork.</footer>
+</main><script src="game.js"></script>
+</body></html>
